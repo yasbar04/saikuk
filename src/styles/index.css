@@ -1,0 +1,156 @@
+@import '@fontsource-variable/archivo/wdth.css';
+@import 'tailwindcss';
+
+/* =============================================================================
+   Design system STUDIO
+   Couleurs de base fixes, couleur d'accent personnalisable (--accent, réglée
+   depuis l'administration : Paramètres > Couleur d'accent).
+   ========================================================================== */
+:root {
+  --accent: #ff4d1f;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-ink: #080808;
+  --color-coal: #141414;
+  --color-graphite: #202020;
+  --color-steel: #2c2c2c;
+  --color-bone: #f5f5f5;
+  --color-mist: #a6a6a6;
+  --color-smoke: #8c8c8c;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-line-strong: rgb(255 255 255 / 0.18);
+  --color-accent: var(--accent);
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --ease-studio: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    background: var(--color-ink);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply bg-ink font-sans text-bone antialiased;
+    font-feature-settings: 'ss01';
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--accent);
+    color: #080808;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+  button,
+  [role='button'] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+@layer components {
+  /* Titres imposants : Archivo étendu, très gras */
+  .display {
+    font-stretch: 125%;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+  .display-tight {
+    font-stretch: 112%;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  /* Petites étiquettes : casse normale, graisse moyenne, chiffres tabulaires */
+  .label {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.005em;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Étalonnage commun des photos : contraste doux, saturation contenue */
+  .photo {
+    filter: saturate(0.82) contrast(1.04) brightness(0.92);
+  }
+  /* Unique mouvement non déclenché par l'utilisateur : zoom arrière du hero */
+  @keyframes hero-settle {
+    from {
+      transform: scale(1.12);
+    }
+    to {
+      transform: scale(1.02);
+    }
+  }
+  .hero-settle {
+    animation: hero-settle 2.4s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  }
+  .hairline {
+    border-color: var(--color-line);
+  }
+  /* Grain photographique discret */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+  .field {
+    @apply w-full rounded-xl border border-line bg-coal px-4 py-3.5 text-base text-bone placeholder:text-smoke transition-colors duration-200 outline-none;
+  }
+  .field:hover {
+    border-color: var(--color-line-strong);
+  }
+  .field:focus {
+    border-color: var(--accent);
+  }
+  .field[aria-invalid='true'] {
+    border-color: var(--color-danger);
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

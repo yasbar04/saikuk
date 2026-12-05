@@ -1,0 +1,27 @@
+# Copier ce fichier en .dev.vars pour `npm run dev` (jamais versionné).
+ENVIRONMENT=development
+PUBLIC_SITE_URL=http://localhost:5173
+ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+# Base locale PGlite lancée par `npm run dev` (aucun Docker requis).
+# Pour utiliser votre projet Supabase à la place, mettez sa chaîne de connexion.
+DATABASE_URL=postgres://postgres:postgres@127.0.0.1:54329/postgres
+
+# Connexion admin locale sans Supabase Auth (uniquement sur localhost en développement)
+DEV_ADMIN_TOKEN=dev-admin-local
+
+# Supabase (facultatif en local)
+SUPABASE_URL=
+SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+
+# Turnstile : clé secrète de TEST Cloudflare (toujours valide)
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+
+# WhatsApp : mode simulation (aucun message réel)
+WHATSAPP_ENABLED=false
+WHATSAPP_ADMIN_PHONE_NUMBER=+33600000000
+WHATSAPP_VERIFY_TOKEN=dev-verify-token
+META_APP_SECRET=dev-app-secret
+WHATSAPP_API_VERSION=v26.0
+WHATSAPP_BOOKING_TEMPLATE_NAME=studio_nouvelle_reservation
+WHATSAPP_TEMPLATE_LANGUAGE=fr

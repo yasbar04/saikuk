@@ -1,0 +1,56 @@
+// Configuration Cloudflare Workers — un seul Worker sert le site (fichiers
+// statiques) et l'API (/api/*). Documentation : docs/DEPLOIEMENT.md
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "studio-site",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // Le Worker ne s'exécute que pour ces chemins ; le reste est servi
+    // directement depuis le CDN (gratuit et illimité).
+    "run_worker_first": ["/api/*", "/", "/index.html", "/sitemap.xml", "/robots.txt"]
+  },
+
+  // Tâches planifiées : expiration des demandes + relances WhatsApp (5 min),
+  // conservation des données (chaque nuit à 3 h UTC).
+  "triggers": { "crons": ["*/5 * * * *", "0 3 * * *"] },
+
+  // Limitation du nombre de requêtes par adresse IP.
+  "ratelimits": [
+    { "name": "BOOKING_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
+    { "name": "API_LIMITER", "namespace_id": "1002", "simple": { "limit": 120, "period": 60 } }
+  ],
+
+  // Variables NON sensibles. Les secrets se définissent avec :
+  //   npx wrangler secret put DATABASE_URL   (voir .env.example)
+  "vars": {
+    "ENVIRONMENT": "production",
+    "PUBLIC_SITE_URL": "https://www.nomdustudio.com",
+    "ALLOWED_ORIGINS": "",
+    "SUPABASE_URL": "https://VOTRE-PROJET.supabase.co",
+    "SUPABASE_ANON_KEY": "",
+    "WHATSAPP_ENABLED": "false",
+    "WHATSAPP_API_VERSION": "v26.0",
+    "WHATSAPP_BOOKING_TEMPLATE_NAME": "studio_nouvelle_reservation",
+    "WHATSAPP_TEMPLATE_LANGUAGE": "fr",
+    "WHATSAPP_CUSTOMER_CONFIRMED_TEMPLATE": "",
+    "WHATSAPP_CUSTOMER_REJECTED_TEMPLATE": "",
+    "WHATSAPP_OWNER_ACK_ENABLED": "false"
+  },
+
+  // Facultatif : accélère les connexions à Supabase (offre gratuite disponible).
+  // "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<ID_HYPERDRIVE>" }],
+
+  // Domaine personnalisé (à décommenter après avoir ajouté le domaine à Cloudflare) :
+  // "routes": [
+  //   { "pattern": "www.nomdustudio.com", "custom_domain": true },
+  //   { "pattern": "nomdustudio.com", "custom_domain": true }
+  // ],
+
+  "observability": { "enabled": true }
+}
